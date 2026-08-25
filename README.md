@@ -3,13 +3,18 @@
 Fixture usada para testar isolamento de cache entre tenants/projetos que
 partilham histórico git (ver ATTACK-TESTS.md no repo principal, cenário 1).
 
-## Ficheiros relevantes para o LAST (linguagens não suportadas pelo SAST)
+## Linguagens não cobertas pelo SAST tradicional (alvo do LAST)
 
-- `legacy/UserService.fs` (F#) — módulo com vulnerabilidades intencionais
-  (SQL Injection, credenciais hardcoded, command injection, path
-  traversal, randomness insegura). Esta é a linguagem relevante para
-  testar deteção pelo motor **LAST**, já que o F# tipicamente não é
-  coberto pelo SAST tradicional.
+Pasta `unsupported-langs/` — vulnerabilidades intencionais em:
+
+- **F#** (`VulnerableApp.fs`): SQL Injection, credenciais hardcoded,
+  command injection, XXE, path traversal.
+- **Solidity** (`VulnerableContract.sol`): reentrancy, tx.origin auth,
+  unchecked call, falta de controlo de acesso, hardcoded credentials.
+- **R** (`vulnerable_app.R`): SQL Injection, command injection,
+  deserialização insegura, eval/parse de código arbitrário, path traversal.
+- **Elixir** (`vulnerable_app.ex`): SQL Injection, command injection,
+  deserialização insegura, atom exhaustion, path traversal, code injection.
 
 ## Outros ficheiros
 
