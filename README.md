@@ -1,12 +1,7 @@
-# feature/unsupported-stack
+# feature/unsupported-stack (tenant-b-fork)
 
-Branch de teste: introduz uma stack de linguagens tipicamente NÃO suportadas
-pelo motor LAST/SAST (COBOL, Fortran, Assembly x86), a partir do mesmo
-baseline (commit_A) usado pelas outras branches.
-
-Objetivo: validar o edge case "drastically divergent branches (different
-tech stacks)" (PRD secção 13 / Requirements Analysis edge case 6) e
-confirmar o comportamento do cache quando:
-- a branch não produz findings (linguagens não suportadas => 0 resultados);
-- o motor tenta (ou não) reutilizar às cegas o cache/stack da main, que é
-  Python, para uma branch que já não tem nenhum ficheiro Python.
+Branch de teste: stack de linguagens confirmadas como não cobertas pelo
+SAST tradicional (F#, Solidity, R, Elixir) — alvo do motor LAST.
+Mantida intencionalmente sem código Python, para simular o edge case de
+divergência total de tech stack (ao contrário das outras branches deste
+repo, que têm ambos: vulnerabilidades comuns em Python + estas 4 linguagens).
